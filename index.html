@@ -131,100 +131,165 @@
         .thumb-btn:hover { opacity: 1; border-color: #FFD700; }
         .thumb-btn.active { opacity: 1; border-color: #FF4500; border-width: 3px; }
 
-        /* Interactive Overlay for P24 (Dice) */
-        .dice-overlay {
+        /* ===== Small Trigger Button (corner icon) ===== */
+        .tool-trigger-btn {
             position: absolute;
-            bottom: 12%;
-            left: 8%;
+            bottom: 10px;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid white;
+            background: #FF4500;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
             z-index: 20;
             display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            transition: all 0.2s;
+            animation: pulse 2s infinite;
         }
-        .dice-btn {
-            width: 100px;
-            height: 100px;
-            background: white;
+        .tool-trigger-btn:hover { transform: scale(1.15); background: #FF6347; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 16px rgba(255,69,0,0.5); }
+            50% { box-shadow: 0 4px 24px rgba(255,69,0,0.9), 0 0 0 8px rgba(255,69,0,0.2); }
+        }
+
+        /* ===== Modal Overlay ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-close-zone {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            cursor: pointer;
+        }
+
+        /* ===== Dice Modal ===== */
+        .dice-modal {
+            position: relative;
+            background: linear-gradient(135deg, #fff8e1, #ffffff);
+            border-radius: 24px;
+            padding: 30px 40px;
+            text-align: center;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+            z-index: 201;
             border: 4px solid #FF4500;
-            border-radius: 16px;
+        }
+        .dice-modal h2 {
+            font-size: 24px;
+            color: #FF4500;
+            margin-bottom: 16px;
+        }
+        .dice-box {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border: 5px solid #FF4500;
+            border-radius: 20px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 48px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            margin: 0 auto 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
             transition: transform 0.1s;
-            position: relative;
         }
-        .dice-btn:hover { transform: scale(1.05); }
-        .dice-btn:active { transform: scale(0.95); }
-        .dice-btn.rolling {
-            animation: diceShake 0.15s infinite alternate;
+        .dice-box:hover { transform: scale(1.05); }
+        .dice-box:active { transform: scale(0.95); }
+        .dice-box.rolling {
+            animation: diceShake 0.12s infinite alternate;
         }
         @keyframes diceShake {
-            0% { transform: rotate(-15deg) scale(1.1); }
-            100% { transform: rotate(15deg) scale(1.1); }
+            0% { transform: rotate(-12deg) scale(1.08); }
+            100% { transform: rotate(12deg) scale(1.08); }
         }
         .dice-face {
             display: grid;
-            width: 80px;
-            height: 80px;
-            padding: 10px;
+            width: 90px;
+            height: 90px;
+            padding: 12px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 3px;
+            place-items: center;
         }
         .dice-dot {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             background: #333;
             border-radius: 50%;
         }
-        .dice-result-popup {
+        .dice-result-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #FF4500;
+            min-height: 50px;
+        }
+        .dice-instruction {
+            font-size: 16px;
+            color: #666;
+            margin-top: 8px;
+        }
+        .modal-close-btn {
             position: absolute;
-            top: -50px;
-            left: 50%;
-            transform: translateX(-50%);
+            top: -12px;
+            right: -12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid white;
             background: #FF4500;
             color: white;
-            font-size: 28px;
+            font-size: 18px;
             font-weight: bold;
-            padding: 8px 20px;
-            border-radius: 12px;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            display: none;
-        }
-        .dice-label {
-            position: absolute;
-            bottom: -35px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            background: #1E90FF;
-            padding: 4px 14px;
-            border-radius: 20px;
-            white-space: nowrap;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
+        .modal-close-btn:hover { background: #ff6347; }
 
-        /* Interactive Overlay for P46 (Spinner) */
-        .spinner-overlay {
-            position: absolute;
-            top: 50%;
-            right: 5%;
-            transform: translateY(-50%);
-            z-index: 20;
-            display: none;
-        }
-        .spinner-container {
+        /* ===== Spinner Modal ===== */
+        .spinner-modal {
             position: relative;
-            width: 260px;
-            height: 260px;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+            border-radius: 24px;
+            padding: 30px 40px;
+            text-align: center;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+            z-index: 201;
+            border: 4px solid #1E90FF;
+        }
+        .spinner-modal h2 {
+            font-size: 24px;
+            color: #1E90FF;
+            margin-bottom: 16px;
+        }
+        .spinner-area {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 16px;
         }
         .spinner-wheel {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             border: 6px solid white;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.3);
             background: conic-gradient(
                 #FF6B6B 0deg 60deg,
                 #4ECDC4 60deg 120deg,
@@ -239,14 +304,14 @@
         }
         .spinner-pointer {
             position: absolute;
-            top: -20px;
+            top: -18px;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
             height: 0;
-            border-left: 16px solid transparent;
-            border-right: 16px solid transparent;
-            border-top: 30px solid #FF4500;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 28px solid #FF4500;
             z-index: 5;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
         }
@@ -255,22 +320,22 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 60px;
-            height: 60px;
+            width: 64px;
+            height: 64px;
             background: white;
             border-radius: 50%;
-            border: 4px solid #FF4500;
+            border: 4px solid #1E90FF;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            font-size: 14px;
-            color: #FF4500;
+            font-size: 15px;
+            color: #1E90FF;
             z-index: 3;
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
-        .spinner-center:hover { background: #FFF5F5; }
+        .spinner-center:hover { background: #f0f8ff; }
         .spinner-section-label {
             position: absolute;
             width: 100%;
@@ -278,27 +343,23 @@
             display: flex;
             align-items: flex-start;
             justify-content: center;
-            padding-top: 25px;
+            padding-top: 28px;
             font-size: 13px;
             font-weight: bold;
             color: white;
             text-shadow: 0 1px 3px rgba(0,0,0,0.5);
             pointer-events: none;
         }
-        .spinner-result-popup {
-            position: absolute;
-            bottom: -50px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1E90FF;
-            color: white;
-            font-size: 20px;
+        .spinner-result-text {
+            font-size: 28px;
             font-weight: bold;
-            padding: 8px 20px;
-            border-radius: 12px;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            display: none;
+            color: #1E90FF;
+            min-height: 40px;
+        }
+        .spinner-instruction {
+            font-size: 16px;
+            color: #666;
+            margin-top: 8px;
         }
 
         /* Keyboard hint */
@@ -328,31 +389,46 @@
         <div class="slide-container" id="slideContainer">
             <img id="slideImage" src="" alt="Slide">
             
-            <!-- P24 Dice Overlay -->
-            <div class="dice-overlay" id="diceOverlay">
-                <div class="dice-btn" id="diceBtn" onclick="rollDice()">
-                    <div class="dice-face" id="diceFace"></div>
-                    <div class="dice-result-popup" id="diceResult"></div>
-                    <div class="dice-label">Click to Roll! 點擊擲骰子！</div>
-                </div>
-            </div>
+            <!-- Small trigger buttons in corner -->
+            <div class="tool-trigger-btn" id="diceTrigger" onclick="openDiceModal()">&#127922;</div>
+            <div class="tool-trigger-btn" id="spinnerTrigger" onclick="openSpinnerModal()">&#127919;</div>
+        </div>
+    </div>
 
-            <!-- P46 Spinner Overlay -->
-            <div class="spinner-overlay" id="spinnerOverlay">
-                <div class="spinner-container">
-                    <div class="spinner-pointer"></div>
-                    <div class="spinner-wheel" id="spinnerWheel" onclick="spinWheel()">
-                        <div class="spinner-section-label" style="transform: rotate(30deg);"><span style="transform: rotate(-30deg);">book 書<br>$3</span></div>
-                        <div class="spinner-section-label" style="transform: rotate(90deg);"><span style="transform: rotate(-90deg);">ball 球<br>$5</span></div>
-                        <div class="spinner-section-label" style="transform: rotate(150deg);"><span style="transform: rotate(-150deg);">doll 娃娃<br>$8</span></div>
-                        <div class="spinner-section-label" style="transform: rotate(210deg);"><span style="transform: rotate(-210deg);">game 遊戲<br>$10</span></div>
-                        <div class="spinner-section-label" style="transform: rotate(270deg);"><span style="transform: rotate(-270deg);">toy car 車<br>$7</span></div>
-                        <div class="spinner-section-label" style="transform: rotate(330deg);"><span style="transform: rotate(-330deg);">stickers 貼紙<br>$2</span></div>
-                    </div>
-                    <div class="spinner-center" onclick="spinWheel()">SPIN!</div>
-                    <div class="spinner-result-popup" id="spinnerResult"></div>
-                </div>
+    <!-- Dice Modal -->
+    <div class="modal-overlay" id="diceModal">
+        <div class="modal-close-zone" onclick="closeDiceModal()"></div>
+        <div class="dice-modal">
+            <div class="modal-close-btn" onclick="closeDiceModal()">✕</div>
+            <h2>🎲 Roll the Dice! 擲骰子！</h2>
+            <div class="dice-box" id="diceBox" onclick="rollDice()">
+                <div class="dice-face" id="diceFace"></div>
             </div>
+            <div class="dice-result-text" id="diceResultText"></div>
+            <div class="dice-instruction">Click the dice to roll! 點擊骰子來擲！</div>
+        </div>
+    </div>
+
+    <!-- Spinner Modal -->
+    <div class="modal-overlay" id="spinnerModal">
+        <div class="modal-close-zone" onclick="closeSpinnerModal()"></div>
+        <div class="spinner-modal">
+            <div class="modal-close-btn" onclick="closeSpinnerModal()" style="border-color:white; background:#1E90FF;">✕</div>
+            <h2>🎯 Spin the Wheel! 轉轉盤！</h2>
+            <div class="spinner-area">
+                <div class="spinner-pointer"></div>
+                <div class="spinner-wheel" id="spinnerWheel" onclick="spinWheel()">
+                    <div class="spinner-section-label" style="transform: rotate(30deg);"><span style="transform: rotate(-30deg);">book 書<br>$3</span></div>
+                    <div class="spinner-section-label" style="transform: rotate(90deg);"><span style="transform: rotate(-90deg);">ball 球<br>$5</span></div>
+                    <div class="spinner-section-label" style="transform: rotate(150deg);"><span style="transform: rotate(-150deg);">doll 娃娃<br>$8</span></div>
+                    <div class="spinner-section-label" style="transform: rotate(210deg);"><span style="transform: rotate(-210deg);">game 遊戲<br>$10</span></div>
+                    <div class="spinner-section-label" style="transform: rotate(270deg);"><span style="transform: rotate(-270deg);">toy car 車<br>$7</span></div>
+                    <div class="spinner-section-label" style="transform: rotate(330deg);"><span style="transform: rotate(-330deg);">stickers 貼紙<br>$2</span></div>
+                </div>
+                <div class="spinner-center" onclick="spinWheel()">SPIN!</div>
+            </div>
+            <div class="spinner-result-text" id="spinnerResultText"></div>
+            <div class="spinner-instruction">Click SPIN or the wheel! 點擊 SPIN 或轉盤！</div>
         </div>
     </div>
 
@@ -450,24 +526,39 @@
             // Scroll thumbnail into view
             document.getElementById(`thumb-${page}`).scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             
-            // Show/hide interactive overlays
-            document.getElementById('diceOverlay').style.display = (page === 23) ? 'block' : 'none'; // P24 = index 23
-            document.getElementById('spinnerOverlay').style.display = (page === 45) ? 'block' : 'none'; // P46 = index 45
+            // Show/hide small trigger buttons
+            const diceTrigger = document.getElementById('diceTrigger');
+            const spinnerTrigger = document.getElementById('spinnerTrigger');
+            diceTrigger.style.display = (page === 23) ? 'flex' : 'none'; // P24 = index 23
+            spinnerTrigger.style.display = (page === 45) ? 'flex' : 'none'; // P46 = index 45
         }
 
         // Keyboard navigation
         document.addEventListener('keydown', (e) => {
+            if (document.getElementById('diceModal').classList.contains('active') ||
+                document.getElementById('spinnerModal').classList.contains('active')) {
+                if (e.key === 'Escape') { closeDiceModal(); closeSpinnerModal(); }
+                return;
+            }
             if (e.key === 'ArrowLeft') goToPage(currentPage - 1);
             if (e.key === 'ArrowRight') goToPage(currentPage + 1);
         });
 
-        // ==================== DICE LOGIC ====================
+        // ==================== DICE MODAL ====================
         let isRollingDice = false;
+
+        function openDiceModal() {
+            document.getElementById('diceModal').classList.add('active');
+            document.getElementById('diceResultText').textContent = '';
+            drawDiceFace(1);
+        }
+        function closeDiceModal() {
+            document.getElementById('diceModal').classList.remove('active');
+        }
 
         function drawDiceFace(num) {
             const face = document.getElementById('diceFace');
             face.innerHTML = '';
-            
             const positions = {
                 1: [[1,1]],
                 2: [[0,2],[2,0]],
@@ -476,13 +567,6 @@
                 5: [[0,0],[0,2],[1,1],[2,0],[2,2]],
                 6: [[0,0],[0,2],[1,0],[1,2],[2,0],[2,2]]
             };
-            
-            face.style.gridTemplateColumns = 'repeat(3, 1fr)';
-            face.style.gridTemplateRows = 'repeat(3, 1fr)';
-            face.style.gap = '2px';
-            face.style.placeItems = 'center';
-            
-            // Create 3x3 grid
             for (let r = 0; r < 3; r++) {
                 for (let c = 0; c < 3; c++) {
                     const cell = document.createElement('div');
@@ -490,8 +574,8 @@
                     if (hasDot) {
                         cell.className = 'dice-dot';
                     } else {
-                        cell.style.width = '16px';
-                        cell.style.height = '16px';
+                        cell.style.width = '18px';
+                        cell.style.height = '18px';
                     }
                     face.appendChild(cell);
                 }
@@ -501,14 +585,10 @@
         function rollDice() {
             if (isRollingDice) return;
             isRollingDice = true;
-            
-            const btn = document.getElementById('diceBtn');
-            const resultPopup = document.getElementById('diceResult');
-            
-            btn.classList.add('rolling');
-            resultPopup.style.display = 'none';
-            
-            // Animate through random faces
+            const box = document.getElementById('diceBox');
+            const resultText = document.getElementById('diceResultText');
+            box.classList.add('rolling');
+            resultText.textContent = '';
             let count = 0;
             const interval = setInterval(() => {
                 drawDiceFace(Math.floor(Math.random() * 6) + 1);
@@ -517,18 +597,14 @@
                     clearInterval(interval);
                     const result = Math.floor(Math.random() * 6) + 1;
                     drawDiceFace(result);
-                    btn.classList.remove('rolling');
-                    resultPopup.textContent = `${result}!`;
-                    resultPopup.style.display = 'block';
+                    box.classList.remove('rolling');
+                    resultText.textContent = `🎲 You rolled: ${result}! 你擲到了 ${result}！`;
                     isRollingDice = false;
                 }
             }, 100);
         }
 
-        // Initialize dice face
-        drawDiceFace(1);
-
-        // ==================== SPINNER LOGIC ====================
+        // ==================== SPINNER MODAL ====================
         let isSpinning = false;
         let spinnerRotation = 0;
 
@@ -541,29 +617,29 @@
             { name: "stickers 貼紙", price: "$2" }
         ];
 
+        function openSpinnerModal() {
+            document.getElementById('spinnerModal').classList.add('active');
+            document.getElementById('spinnerResultText').textContent = '';
+        }
+        function closeSpinnerModal() {
+            document.getElementById('spinnerModal').classList.remove('active');
+        }
+
         function spinWheel() {
             if (isSpinning) return;
             isSpinning = true;
-            
             const wheel = document.getElementById('spinnerWheel');
-            const resultPopup = document.getElementById('spinnerResult');
-            resultPopup.style.display = 'none';
-            
-            // Calculate spin
+            const resultText = document.getElementById('spinnerResultText');
+            resultText.textContent = '';
             const extraSpins = (Math.floor(Math.random() * 5) + 5) * 360;
             const randomAngle = Math.floor(Math.random() * 360);
             spinnerRotation += extraSpins + randomAngle;
-            
             wheel.style.transform = `rotate(${spinnerRotation}deg)`;
-            
-            // Determine result
             const normalizedAngle = spinnerRotation % 360;
             const sectionIndex = Math.floor(normalizedAngle / 60);
             const winner = spinnerSections[sectionIndex];
-            
             setTimeout(() => {
-                resultPopup.textContent = `${winner.name} (${winner.price})`;
-                resultPopup.style.display = 'block';
+                resultText.textContent = `🎯 ${winner.name} (${winner.price})`;
                 isSpinning = false;
             }, 4000);
         }
