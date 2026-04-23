@@ -635,8 +635,11 @@
             const randomAngle = Math.floor(Math.random() * 360);
             spinnerRotation += extraSpins + randomAngle;
             wheel.style.transform = `rotate(${spinnerRotation}deg)`;
+            // The pointer is fixed at top (0°/360°). The wheel rotates clockwise.
+            // To find which section the pointer points to, we need to invert the rotation.
             const normalizedAngle = spinnerRotation % 360;
-            const sectionIndex = Math.floor(normalizedAngle / 60);
+            const pointerAngle = (360 - normalizedAngle) % 360;
+            const sectionIndex = Math.floor(pointerAngle / 60);
             const winner = spinnerSections[sectionIndex];
             setTimeout(() => {
                 resultText.textContent = `🎯 ${winner.name} (${winner.price})`;
